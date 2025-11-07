@@ -228,4 +228,88 @@ while continuar:
 
         print(f"\nLista original: {numeros}")
         print(f"Lista sin duplicados: {sin_duplicados}")
+    elif(opcion == 25):
+        # Solicitar la nota al usuario
+        nota = float(input("Ingresa la nota (0-100): "))
+
+        # Determinar la calificación
+        if nota >= 90:
+            calificacion = "A"
+        elif nota >= 80:
+            calificacion = "B"
+        elif nota >= 70:
+            calificacion = "C"
+        elif nota >= 60:
+            calificacion = "D"
+        else:
+            calificacion = "F"
+
+        # Mostrar el resultado
+        print(f"Tu calificación es: {calificacion}")
+    elif(opcion== 26):
+        Lista_Prod = []  
+        def carrito():
+             return int(input("""
+1. Agregar Producto.
+2. Remover Producto
+3. Vaciar Carrito.
+4. Ver Carrito.
+5. Finalizar compra.
+Elige una opción: """))
+        def agregar():
+            name = input("Dime el nombre del producto que agregaras a tu carrito => ")
+            precio = float(input("Cual es el precio del producto que agregas al carrito => "))
+            cantidad = int(input("Cual es la cantidad del producto que agregaras => "))
+            producto = {"nombre" : name, "precio" : precio, "cantidad" : cantidad}
+            Lista_Prod.append(producto)
+        def remover():
+            ver()
+            if not Lista_Prod:
+                return
+            try:
+                indice = int(input("Número del producto a eliminar: ")) - 1
+                eliminado = Lista_Prod.pop(indice)
+                print(f"❌ {eliminado['nombre']} eliminado del carrito.")
+            except (IndexError, ValueError):
+                print("⚠️ Opción inválida.")
+        def ver():
+            if not Lista_Prod:
+                print("🛍️ El carrito está vacío.")
+                return
+            total = 0
+            print("\n--- Contenido del carrito ---")
+            for i, producto in enumerate(Lista_Prod, 1):
+                subtotal = producto["precio"] * producto["cantidad"]
+                total += subtotal
+                print(f"{i}. {producto['nombre']} - ${producto['precio']:.2f} x {producto['cantidad']} = ${subtotal:.2f}")
+            print(f"Total a pagar: ${total:.2f}")
+
+        def vaciar():
+            Lista_Prod.clear()
+            print("Vaciado el carro exitosamente!")
+        def Final ():
+            ver()
+            print("Gracias por tu compra!")
+            Lista_Prod.clear()
+
+        while True:
+            opcion = carrito()
+            if opcion == 1:
+                agregar()
+            elif opcion == 2:
+                remover()
+            elif opcion == 3:
+                vaciar()
+            elif opcion == 4:
+                ver()
+            elif opcion == 5:
+                Final()
+                break
+            else:
+                print("⚠️ Opción no válida. Intenta nuevamente.")
+
+
+
+
+
 

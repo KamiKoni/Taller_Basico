@@ -197,6 +197,39 @@ while continuar:
     elif(opcion == 21):
         ele = int(input=("NUmero del elemento que buscas en la lista => "))
         print(f"El elemento que buscaste es: {lista_frutas[ele]}")
-        
+    elif(opcion == 22):
+        numeros = []
+        while True:
+            num = float(input("Escribe un número (0 para terminar): "))
+            if num == 0:
+                numeros.append(num)
+                break
+                
+        if len(num) > 0:
+            promedio = sum(num) / len(num)
+            print(f"\nLista de números: {num}")
+            print(f"Promedio: {promedio}")
+        else:
+            print("No ingresaste ningún número.")
+    elif(opcion == 23):
+        num = 0
+        lista_num = []
+        for num in range (1,31):
+            num += 1
+            if(num % 2 == 0):
+                print(num)
+                lista_num.append=(num)
+    elif(opcion == 24):
+        numeros = []
+        while True:
+            num = input("Escribe un número (o 0 para terminar): ")
+            if num == "0":
+                break
+            numeros.append(int(num))
 
+        # Eliminar duplicados usando 'set'
+        sin_duplicados = list(set(numeros))
+
+        print(f"\nLista original: {numeros}")
+        print(f"Lista sin duplicados: {sin_duplicados}")
 

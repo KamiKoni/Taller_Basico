@@ -1,3 +1,4 @@
+import random
 continuar = True  
 while continuar:
     print("="*94)
@@ -165,8 +166,37 @@ while continuar:
         while (i > 0):
             print(i)
             i-= 1
-            
+    elif(opcion == 17):
+        print("Adivina un numero aleatorio entre 1 al 30")
+        numero = int(input("Escribe el numero => "))
+        aleatorio = random(1,30)
+        if(numero == aleatorio):
+            print("Adivinaste!!")
+        else:
+            print("No adivinaste :(")
+    elif(opcion == 18):
 
+        total = 0
 
+        while True:
+            numero = float(input("Escribe un número (0 para terminar): "))
+            if numero == 0:
+                break
+            total += numero
+
+        print(f"La suma total es: {total}")
+    elif(opcion == 19):
+        global lista_frutas
+        lista_frutas = ["Manzana", "Uva", "Naranja", "Melocoton", "Banano", "Piña"]
+        print(lista_frutas)
+    elif(opcion == 20):
+        Ad_frut = input("agrega frutas a la lista de frutas => ") 
+        lista_frutas.append(Ad_frut)
+        rem_frut = input("Remover fruta de la lista de frutas => ")
+        lista_frutas.remove(Ad_frut)
+    elif(opcion == 21):
+        ele = int(input=("NUmero del elemento que buscas en la lista => "))
+        print(f"El elemento que buscaste es: {lista_frutas[ele]}")
+        
 
 

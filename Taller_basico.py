@@ -307,7 +307,278 @@ Elige una opción: """))
                 break
             else:
                 print("⚠️ Opción no válida. Intenta nuevamente.")
+    elif(opcion == 27):
+        print("---Bienvenido al cajero automático---")
 
+        saldo = 1000
+        while True:
+            print(f'''
+            Selecciona una opción:
+            1. Ver saldo
+            2. Retirar dinero
+            3. Depositar dinero
+            4. Salir del sistema''')
+
+            op = input('Opción: \n')
+
+            if op == 1:
+                print(f'El saldo es: {saldo}')
+            elif op == 2:
+                monto_retirar = input("Ingrese el monto a retirar: ")
+                saldo = saldo - monto_retirar
+                print(f"El saldo es: {saldo}")
+            elif op == 3:
+                monto_depositar = input("Ingrese el monto a depositar: ")
+                saldo = monto_depositar + saldo
+                print(f"El saldo es: {saldo}")
+            elif op == 4:
+                print(f'''
+                -----Saliendo del sistema-----
+            ----Gracias por usar el cajero---''')
+                break
+    elif(opcion == 28):
+   # Base de datos inicial de estudiantes
+        Base_estu = {
+            "Juan": {
+                "Apellido": "Sanchez",
+                "grades": {"Matematicas": 4.8, "Ciencias": 4.5}
+            }
+        }
+
+        def agregar():
+            nombre = input("Nombre del estudiante: ")
+            apellido = input("Apellido del estudiante: ")
+            matematicas = float(input("Nota en Matemáticas: "))
+            ciencias = float(input("Nota en Ciencias: "))
+
+            Base_estu[nombre] = {
+                "Apellido": apellido,
+                "grades": {"Matematicas": matematicas, "Ciencias": ciencias}
+            }
+            print(f"Estudiante {nombre} agregado correctamente.\n")
+
+
+        def eliminar():
+            if not Base_estu:
+                print("La base de datos está vacía")
+                return
+
+            nombre = input("Nombre del estudiante a eliminar: ")
+
+            if nombre in Base_estu:
+                del Base_estu[nombre]
+                print(f"Estudiante {nombre} eliminado correctamente.\n")
+            else:
+                print("Estudiante no encontrado.\n")
+
+
+        def ver():
+            if not Base_estu:
+                print("La base de datos está vacía")
+                return
+
+            print("\nListado de estudiantes:")
+            for i, (nombre, datos) in enumerate(Base_estu.items(), start=1):
+                print(f"{i}. {nombre} {datos['Apellido']} - Notas: {datos['grades']}")
+            print()
+
+
+        def consultar():
+            if not Base_estu:
+                print("La base de datos está vacía")
+                return
+
+            busqueda = input("Dime el nombre del estudiante: ")
+            if busqueda in Base_estu:
+                print(f"\nEstudiante: {busqueda}")
+                print(f"Apellido: {Base_estu[busqueda]['Apellido']}")
+                print(f"Notas: {Base_estu[busqueda]['grades']}\n")
+            else:
+                print("Estudiante no encontrado.\n")
+
+
+        def editar():
+            nombre = input("Nombre del estudiante a editar: ")
+            if nombre in Base_estu:
+                nueva_mate = float(input("Nueva nota en Matemáticas: "))
+                nueva_cien = float(input("Nueva nota en Ciencias: "))
+
+                Base_estu[nombre]["grades"]["Matematicas"] = nueva_mate
+                Base_estu[nombre]["grades"]["Ciencias"] = nueva_cien
+
+                print(f"Notas actualizadas para {nombre}.\n")
+            else:
+                print("Estudiante no encontrado.\n")
+
+
+        # Menú principal
+        while True:
+            print("""
+        1. Agregar estudiante
+        2. Eliminar estudiante
+        3. Ver todos los estudiantes
+        4. Consultar estudiante
+        5. Editar estudiante
+        6. Salir del sistema
+        """)
+            opcion_menu = input("Elige una opción: ")
+
+            if opcion_menu == "1":
+                agregar()
+            elif opcion_menu == "2":
+                eliminar()
+            elif opcion_menu == "3":
+                ver()
+            elif opcion_menu == "4":
+                consultar()
+            elif opcion_menu == "5":
+                editar()
+            elif opcion_menu == "6":
+                print("Saliendo del sistema de estudiantes...\n")
+                break
+            else:
+                print("Opción no válida. Intenta de nuevo.\n")
+    elif(opcion == 29):
+             # Definir funciones para cada operación
+        def in_numero():
+            global numero_1, numero
+            numero = int(input("Dime tu primer numero => "))
+            numero_1= int(input("Dime tu segundo numero => "))
+        def sumar (a,b):
+            print(f"La suma de {a} + {b} es {a+b}")
+        def multiplicar (a,b):
+            print(f"La multiplicacion de {a} * {b} es {a*b}")
+        def division (a,b):
+            if(b == 0):
+                print("No se puede dividir por cero")
+            else:
+                print(f"La division de {a} / {b} es {a/b}")
+        def resta (a,b):
+            print(f"La resta de {a} +-{b} es {a-b}")
+        # Mostrar opciones al usuario
+        alt_opcion = int(input("""
+            1. Sumar
+            2. Restar
+            3. Multiplicar
+            4. Dividir
+                       """))
+        # Solicita entrada al usuario, realiza el cálculo y muestra el resultado
+        if(alt_opcion == 1):
+            in_numero()
+            sumar(numero, numero_1)
+        elif(alt_opcion == 2):
+            in_numero()
+            resta(numero, numero_1)
+        elif(alt_opcion == 3):
+            in_numero()
+            multiplicar(numero, numero_1)
+        elif(alt_opcion == 4):
+            in_numero()
+            division(numero, numero_1)
+    elif(opcion == 30):
+        # Diccionario base para guardar los contactos
+        agenda = {}
+
+        def agregar_contacto():
+            nombre = input("Nombre del contacto: ")
+            telefono = input("Número de teléfono: ")
+            correo = input("Correo electrónico: ")
+
+            agenda[nombre] = {
+                "Teléfono": telefono,
+                "Correo": correo
+            }
+            print(f"\n✅ Contacto '{nombre}' agregado correctamente.\n")
+
+
+        def eliminar_contacto():
+            if not agenda:
+                print("\nLa agenda está vacía.\n")
+                return
+
+            nombre = input("Nombre del contacto a eliminar: ")
+            if nombre in agenda:
+                del agenda[nombre]
+                print(f"\n🗑️ Contacto '{nombre}' eliminado correctamente.\n")
+            else:
+                print("\nContacto no encontrado.\n")
+
+
+        def ver_contactos():
+            if not agenda:
+                print("\nLa agenda está vacía.\n")
+                return
+
+            print("\n📋 Lista de contactos:")
+            for i, (nombre, datos) in enumerate(agenda.items(), start=1):
+                print(f"{i}. {nombre} - Teléfono: {datos['Teléfono']}, Correo: {datos['Correo']}")
+            print()
+
+
+        def consultar_contacto():
+            if not agenda:
+                print("\nLa agenda está vacía.\n")
+                return
+
+            nombre = input("Nombre del contacto a consultar: ")
+            if nombre in agenda:
+                print(f"\n👤 Contacto: {nombre}")
+                print(f"📞 Teléfono: {agenda[nombre]['Teléfono']}")
+                print(f"📧 Correo: {agenda[nombre]['Correo']}\n")
+            else:
+                print("\nContacto no encontrado.\n")
+
+
+        def editar_contacto():
+            if not agenda:
+                print("\nLa agenda está vacía.\n")
+                return
+
+            nombre = input("Nombre del contacto a editar: ")
+            if nombre in agenda:
+                nuevo_telefono = input("Nuevo número de teléfono: ")
+                nuevo_correo = input("Nuevo correo electrónico: ")
+
+                agenda[nombre]["Teléfono"] = nuevo_telefono
+                agenda[nombre]["Correo"] = nuevo_correo
+
+                print(f"\n✏️ Contacto '{nombre}' actualizado correctamente.\n")
+            else:
+                print("\nContacto no encontrado.\n")
+
+
+        # Menú principal
+        while True:
+            print("""
+        📞 AGENDA DE CONTACTOS
+
+        1. Agregar contacto
+        2. Eliminar contacto
+        3. Ver todos los contactos
+        4. Consultar contacto
+        5. Editar contacto
+        6. Salir
+        """)
+
+            opcion = input("Elige una opción: ")
+
+            if opcion == "1":
+                agregar_contacto()
+            elif opcion == "2":
+                eliminar_contacto()
+            elif opcion == "3":
+                ver_contactos()
+            elif opcion == "4":
+                consultar_contacto()
+            elif opcion == "5":
+                editar_contacto()
+            elif opcion == "6":
+                print("\n👋 Saliendo de la agenda...\n")
+                break
+            else:
+                print("\n❌ Opción no válida. Intenta de nuevo.\n")
+    elif(opcion == 31):
+        break
 
 
 

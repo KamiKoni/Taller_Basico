@@ -1,9 +1,9 @@
 import random
 continuar = True  
 while continuar:
-    print("="*94)
+    print("="*100)
     print("Buenas tardes Usuario, Bienvenido al Sistema, elija un numero entre 1 y 31 para iniciar la funcion deseada ")
-    print("="*94)
+    print("="*100)
     print("""    
     1-Hola usuario: pide al usuario su nombre y edad. Luego imprime un mensaje: "Hola [nombre], tienes [edad] años."
     2-Suma de dos números.
@@ -95,7 +95,7 @@ while continuar:
         def sumar (a,b):
             print(f"La suma de {a} + {b} es {a+b}")
         def multiplicar (a,b):
-            print(f"La multiplicacion de {a} + {b} es {a*b}")
+            print(f"La multiplicacion de {a} * {b} es {a*b}")
         def division (a,b):
             if(b == 0):
                 print("No se puede dividir por cero")
@@ -104,12 +104,12 @@ while continuar:
         def resta (a,b):
             print(f"La resta de {a} +-{b} es {a-b}")
         # Mostrar opciones al usuario
-        alt_opcion = input("""
+        alt_opcion = int(input("""
             1. Sumar
             2. Restar
             3. Multiplicar
             4. Dividir
-                       """)
+                       """))
         # Solicita entrada al usuario, realiza el cálculo y muestra el resultado
         if(alt_opcion == 1):
             in_numero()
@@ -123,10 +123,6 @@ while continuar:
         elif(alt_opcion == 4):
             in_numero()
             division(numero, numero_1)
-
-
-
-        print("El resultado es => ",)
     elif(opcion == 11):
         nota = int(input("Dime tu nota => "))
         if(nota >= 3):

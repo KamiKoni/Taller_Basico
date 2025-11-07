@@ -39,23 +39,23 @@ while continuar:
 
     opcion = int(input("seleccione una opcion: "))
 
-    if opcion==1:
+    if opcion == 1:
         nombre = input("Por Favor, ingresa tu nombre usuario => ")
         edad = int(input("Por favor, ingresa tu edad usuuario => "))
         print(f"Hola {nombre}, tienes {edad} años.")
-    elif opcion==2:
+    elif opcion == 2:
         print("La suma de 227 y 293 es => ", 227+ 293)
-    elif  opcion== 3 :
+    elif opcion == 3 :
         print("Calcularemos el area de un triangulo")
         altura = float(int("Dime la altura de tu triangulo en metros =>"))
         base = float(int("Dime la base de tu triangulo en metros =>"))
         area = (base * altura) / 2
         print("La area de tu triangulo es =>", area)   
-    elif opcion== 4 :
+    elif opcion == 4 :
         celsius = float(input("Dime la temperatura en grados celsius que convertiras a fahrenheit => "))
         fahrenheit = (celsius * 9/5) + 32
         print("La temperatura a grados fahrenheit es => ", fahrenheit)
-    elif opcion== 5 :
+    elif opcion == 5 :
         texto = "bla"
         flotante = 1.5
         entero = 2
@@ -86,8 +86,87 @@ while continuar:
         else:
             print("Tu numero es impar")
     elif(opcion == 10):
-        numero = int(input("Dime tu primer numero => "))
-        numero_1=int(input("Dime tu segundo numero => "))
-        operacion = input("Dime que operacion quieres hacer (+, -, *, /.) =>")
-        resultado = numero, operacion ,numero_1
-        print("El resultado es => ", resultado)
+        # Definir funciones para cada operación
+        def in_numero():
+            global numero_1, numero
+            numero = int(input("Dime tu primer numero => "))
+            numero_1= int(input("Dime tu segundo numero => "))
+        def sumar (a,b):
+            print(f"La suma de {a} + {b} es {a+b}")
+        def multiplicar (a,b):
+            print(f"La multiplicacion de {a} + {b} es {a*b}")
+        def division (a,b):
+            if(b == 0):
+                print("No se puede dividir por cero")
+            else:
+                print(f"La division de {a} / {b} es {a/b}")
+        def resta (a,b):
+            print(f"La resta de {a} +-{b} es {a-b}")
+        # Mostrar opciones al usuario
+        alt_opcion = input("""
+            1. Sumar
+            2. Restar
+            3. Multiplicar
+            4. Dividir
+                       """)
+        # Solicita entrada al usuario, realiza el cálculo y muestra el resultado
+        if(alt_opcion == 1):
+            in_numero()
+            sumar(numero, numero_1)
+        elif(alt_opcion == 2):
+            in_numero()
+            resta(numero, numero_1)
+        elif(alt_opcion == 3):
+            in_numero()
+            multiplicar(numero, numero_1)
+        elif(alt_opcion == 4):
+            in_numero()
+            division(numero, numero_1)
+
+
+
+        print("El resultado es => ",)
+    elif(opcion == 11):
+        nota = int(input("Dime tu nota => "))
+        if(nota >= 3):
+            print("Has aprobado")
+        elif (nota >= 4):
+            print("Has sacado una nota excelente!")
+        else:
+            print("Has reprobado")
+    elif(opcion == 12):
+        num1 = 10
+        num2 = 25
+        num3 = 15
+
+        # Encontrar el número mayor
+        mayor = max(num1, num2, num3)
+        print(f"El número mayor es: {mayor}")
+
+        # Encontrar el número menor
+        menor = min(num1, num2, num3)
+        print(f"El número menor es: {menor}")
+    elif(opcion == 13):
+        for i in range (1,11):
+            print(i)
+    elif(opcion == 14):
+        def suma_con_sum(n):
+            return sum(range(1, n + 1))
+        n = int(input("Dime el numero limite para tu sumatoria => "))
+        resultado = suma_con_sum(n)
+        print(f"La suma de 1 a {n} es: {resultado}")
+    elif(opcion == 15):
+        numero = int(input("Dime el numero del cual quieres ver su tabla de multiplicar => "))
+        for i in range(1,11):
+            i+1
+            print(f"La multiplicacion de {numero} x {i} es {numero * i}")
+    elif(opcion == 16):
+        i = 10
+        while (i > 0):
+            print(i)
+            i-= 1
+            
+
+
+
+
